@@ -9,15 +9,15 @@ export class GlobalMethods {
   static pageNumber=1;
 
   static ApiUrl() {
-    return GlobalMethods.isProduction ? 'http://localhost:8081/api/' : 'http://localhost:5020/api/';
+    return GlobalMethods.isProduction ? 'http://localhost:9090/api/' : 'http://localhost:5020/api/';
   }
 
   static FileUrl() {
-    return GlobalMethods.isProduction ? 'http://localhost:8081/uploads/' : 'http://localhost:5020/uploads/';
+    return GlobalMethods.isProduction ? 'http://localhost:9090/uploads/' : 'http://localhost:5020/uploads/';
   }
 
   static ApiHost() {
-    return GlobalMethods.isProduction ? 'http://localhost:8081/' : 'http://localhost:5020/';
+    return GlobalMethods.isProduction ? 'http://localhost:9090/' : 'http://localhost:5020/';
   }
 
   static deepClone<T>(value: T): T {

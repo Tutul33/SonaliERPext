@@ -6,7 +6,8 @@ COPY package*.json ./
 RUN npm install
 
 COPY . .
-RUN npm run build -- SolApp --configuration production
+#RUN npm run build -- SolApp --configuration production
+RUN npm run build -- SolApp --configuration production --base-href /
 # Stage 2: Serve with Nginx
 FROM nginx:alpine
 COPY --from=build /app/dist/SolApp/browser/. /usr/share/nginx/html
