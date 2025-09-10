@@ -222,3 +222,69 @@
 .p-fileupload-basic .p-fileupload-filename {
   display: none !important;
 }
+
+/* .emoji-btn {
+  position: relative;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+}
+
+.emoji-picker-popover {
+  position: absolute;
+  bottom: 50px; 
+  z-index: 1000;
+  background-color: #fff; 
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 5px;
+} */
+ .emoji-btn {
+  position: relative;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+}
+
+.emoji-picker-popover {
+  position: absolute;
+  bottom: 50px; /* adjust to float above input */
+  right: 0;
+  z-index: 1000;
+  background-color: #fff; /* solid background */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  max-height: 300px; /* limit height for scrolling */
+  overflow-y: auto;   /* enable vertical scroll */
+  padding: 5px;
+}
+
+/* Force anchors to display inline */
+.emoji-mart-anchors {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Each anchor (icon) */
+.emoji-mart-anchor {
+  display: inline-flex !important;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px;
+  flex: 1;
+}
+
+/* Selected anchor highlight */
+.emoji-mart-anchor-selected {
+  color: #ae65c5 !important; /* purple accent */
+}
+

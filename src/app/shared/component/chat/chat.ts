@@ -1,4 +1,4 @@
-import { AfterViewChecked, Component, ElementRef, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, HostListener, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { SignalRService } from '../../services/signalr-service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,15 +13,17 @@ import { ChatTab, FileMessage, ChatMessage } from '../../models/FIleMessage';
 import { EntityState, GlobalMethods } from '../../models/javascriptMethods';
 import { InformationService } from '../../services/information-service';
 import { DialogModule } from 'primeng/dialog';
+import { PickerModule } from '@ctrl/ngx-emoji-mart';
 
 @Component({
   selector: 'app-chat',
-  imports: [CommonModule, FormsModule, Button, TabsModule, FileUploadModule, ImageModule, DialogModule],
+  imports: [CommonModule, FormsModule, Button, TabsModule, FileUploadModule, ImageModule, DialogModule, PickerModule],
   templateUrl: './chat.html',
-  styleUrls: ['./chat.css']
+  styleUrls: ['./chat.css'],
+  providers:[]
 })
 export class Chat implements AfterViewChecked {
-
+  showEmojiPicker = false;
   loggedUser$: Observable<any | null>;
   loggedBy: string = '';
   chatVisible = false;
@@ -35,6 +37,8 @@ export class Chat implements AfterViewChecked {
   fileUrl: any = GlobalMethods.FileUrl() + 'ChatFiles/';
   @ViewChild('fileUploader') fileUploader!: FileUpload;
   @ViewChildren('chatMessagesContainer') chatContainers!: QueryList<ElementRef>;
+  @ViewChild('emojiButton') emojiButton!: ElementRef;
+  @ViewChild('emojiPopover') emojiPopover!: ElementRef;
 
   constructor(private store: Store, private signalR: SignalRService, private infoSvc: InformationService) {
     this.loggedUser$ = this.store.select(selectCurrentUser);
@@ -42,13 +46,34 @@ export class Chat implements AfterViewChecked {
 
   ngOnInit() {
     this.getFinanceAndAccountUsers();
-    this.setLoggedUserInfo();    
+    this.setLoggedUserInfo();
+  }
+
+  toggleEmojiPicker() {
+    this.showEmojiPicker = !this.showEmojiPicker;
+  }
+
+  addEmoji(event: any, tab: ChatTab) {
+    tab.newMessage = (tab.newMessage || '') + event.emoji.native;
+    this.showEmojiPicker = false; // close picker after selection
+  }
+
+  @HostListener('document:click', ['$event.target'])
+  public onClick(targetElement: any) {
+    if (!this.showEmojiPicker) return;
+
+    const clickedInsideButton = this.emojiButton?.nativeElement.contains(targetElement);
+    const clickedInsidePopover = this.emojiPopover?.nativeElement.contains(targetElement);
+
+    if (!clickedInsideButton && !clickedInsidePopover) {
+      this.showEmojiPicker = false;
+    }
   }
 
   loadMessages(tab: ChatTab, page: number) {
     this.signalR.getMessages(this.loggedBy, tab.user, page, 20)
-      .subscribe(msgs => {
-        tab.messages = [...msgs, ...tab.messages]; // prepend older messages
+      .subscribe((msgs:any) => {
+        tab.messages = [...msgs.list, ...tab.messages]; // prepend older messages
       });
   }
 
@@ -135,7 +160,7 @@ export class Chat implements AfterViewChecked {
       tab = { user, messages: [], newMessage: '', totalUnread: 0 };
       this.chatTabs.push(tab);
       setTimeout(() => this.activeTabIndex = this.chatTabs.length - 1);
-      this.loadMessages(tab,1);
+      this.loadMessages(tab, 1);
     } else {
       this.activeTabIndex = this.chatTabs.indexOf(tab);
     }

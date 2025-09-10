@@ -70,12 +70,13 @@
                   @if(m.files?.length){
                   <div class="uploaded-files">
                     @for(f of m.files;track $index){
-                    <div class="uploaded-item">                     
+                    <div class="uploaded-item">
                       @if(f.fileType.startsWith('image/')){
-                      <p-image [src]="fileUrl+f.fileUrl" alt="Image" width="40px" height="40px" [preview]="false" (click)="openPreview(fileUrl+f.fileUrl)" />
+                      <p-image [src]="fileUrl+f.fileUrl" alt="Image" width="40px" height="40px" [preview]="false"
+                        (click)="openPreview(fileUrl+f.fileUrl)" />
                       }
                       @else {
-                        <a href="{{fileUrl+f.fileUrl}}" >{{f.fileName}}</a>
+                      <a href="{{fileUrl+f.fileUrl}}">{{f.fileName}}</a>
                       }
                       @if(loggedBy==m.sender){
                       <a href="javascript:void(0)" (click)="deleteFile(tab,f,m)" class="ms-2"><i
@@ -95,12 +96,13 @@
                 <div class="uploaded-item">
                   @if(f.fileType.startsWith('image/')){
                   <ng-container>
-                    <p-image [src]="f.fileData" alt="{{f.fileName}}" width="40px" height="40px" [preview]="false" (click)="openPreview(f.fileData)">
-                  </p-image>
+                    <p-image [src]="f.fileData" alt="{{f.fileName}}" width="40px" height="40px" [preview]="false"
+                      (click)="openPreview(f.fileData)">
+                    </p-image>
                   </ng-container>
                   }
                   @if(!f.fileType.startsWith('image/')){
-                  <span >{{ f.fileName }}</span>
+                  <span>{{ f.fileName }}</span>
                   }
                   <a href="javascript:void(0)" (click)="deleteFile(tab,f)"><i class="bi bi-x"></i></a>
                 </div>
@@ -113,6 +115,16 @@
               <!-- <input pInputText [(ngModel)]="tab.newMessage" placeholder="Type a message" (keyup.enter)="send(tab)" /> -->
               <textarea rows="3" cols="70" pTextarea [(ngModel)]="tab.newMessage" placeholder="Type a message"
                 (keyup.enter)="send(tab)"></textarea>
+              <!-- Emoji Button -->
+              <button #emojiButton type="button" class="emoji-btn" (click)="toggleEmojiPicker()">
+                😊
+              </button>
+
+              <!-- Emoji Picker Popover -->
+              <div #emojiPopover class="emoji-picker-popover" *ngIf="showEmojiPicker">
+                <emoji-mart (emojiSelect)="addEmoji($event, tab)" set="apple" [emojiTooltip]="true" [emojiSize]="20" [sheetSize]="32"></emoji-mart> 
+              </div>
+
               <p-fileUpload name="fileUpload" auto="false" multiple="true" chooseLabel="Attchment" mode="basic"
                 uploadLabel="Upload" cancelLabel="Clear" showUploadButton="false" showCancelButton="true"
                 accept=".png,.jpg,.jpeg,.doc,.docx,.pdf,.xls,.xlsx" (onSelect)="onFilesSelected($event, tab)">
@@ -127,16 +139,10 @@
     </div>
   </div>
 </div>
-<p-dialog [(visible)]="previewVisible"
-          [modal]="true" 
-          [closable]="true" 
-          [dismissableMask]="true"
-          [style]="{width: '60vw', height: 'auto'}"
-          header="Image" (onHide)="onDialogClose()">
+<p-dialog [(visible)]="previewVisible" [modal]="true" [closable]="true" [dismissableMask]="true"
+  [style]="{width: '60vw', height: 'auto'}" header="Image" (onHide)="onDialogClose()">
   <div class="preview-wrapper">
     <a href="{{previewImage}}" target="_blank">Download</a>
-    <img [src]="previewImage" 
-         alt="Preview" 
-         class="preview-large" />
+    <img [src]="previewImage" alt="Preview" class="preview-large" />
   </div>
 </p-dialog>
