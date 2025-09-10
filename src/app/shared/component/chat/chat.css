@@ -223,25 +223,7 @@
   display: none !important;
 }
 
-/* .emoji-btn {
-  position: relative;
-  cursor: pointer;
-  border: none;
-  background: transparent;
-  font-size: 1.5rem;
-}
-
-.emoji-picker-popover {
-  position: absolute;
-  bottom: 50px; 
-  z-index: 1000;
-  background-color: #fff; 
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  padding: 5px;
-} */
- .emoji-btn {
+.emoji-btn {
   position: relative;
   cursor: pointer;
   border: none;
@@ -288,3 +270,145 @@
   color: #ae65c5 !important; /* purple accent */
 }
 
+
+/* chat message content position start*/
+.chat-message {
+  display: flex;
+  margin: 5px 0;
+}
+
+/* Wrapper now shrink-wraps content for others */
+.chat-message .message-wrapper {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* For your messages */
+.chat-message.me {
+  justify-content: flex-start; /* align left */
+}
+
+.chat-message.me .message-content {
+  background-color: #0d6efd;
+  color: white;
+  border-radius: 10px;
+  padding: 5px 10px;
+  max-width: 70%;
+  order: 1;
+}
+
+.chat-message.me .message-date {
+  order: 2;
+  margin-left: 8px;
+  font-size: 0.8em;
+  color: #6c757d;
+}
+
+/* For others */
+.chat-message.other {
+  justify-content: flex-end; /* align the entire row to right */
+}
+
+.chat-message.other .message-wrapper {
+  flex-direction: row-reverse; /* reverse content and date */
+}
+
+.chat-message.other .message-content {
+  background-color: #f1f1f1;
+  color: black;
+  border-radius: 10px;
+  padding: 5px 10px;
+  max-width: 70%;
+}
+
+.chat-message.other .message-date {
+  margin-right: 8px;
+  font-size: 0.8em;
+  color: #6c757d;
+}
+
+/* Files layout */
+.uploaded-files {
+  margin-top: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.uploaded-item img {
+  cursor: pointer;
+  border-radius: 4px;
+}
+.chat-message {
+  display: flex;
+  margin: 5px 0;
+}
+
+/* Wrapper now shrink-wraps content for others */
+.chat-message .message-wrapper {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* For your messages */
+.chat-message.me {
+  justify-content: flex-start; /* align left */
+}
+
+.chat-message.me .message-content {
+  background-color: #0d6efd;
+  color: white;
+  border-radius: 10px;
+  padding: 5px 10px;
+  max-width: 70%;
+  order: 1;
+}
+
+.chat-message.me .message-date {
+  order: 2;
+  margin-left: 8px;
+  font-size: 0.8em;
+  color: #6c757d;
+}
+
+/* For others */
+.chat-message.other {
+  justify-content: flex-end; /* align the entire row to right */
+}
+
+.chat-message.other .message-wrapper {
+  flex-direction: row-reverse; /* reverse content and date */
+}
+
+.chat-message.other .message-content {
+  background-color: #f1f1f1;
+  color: black;
+  border-radius: 10px;
+  padding: 5px 10px;
+  max-width: 70%;
+}
+
+.chat-message.other .message-date {
+  margin-right: 8px;
+  font-size: 0.8em;
+  color: #6c757d;
+}
+
+/* Files layout */
+.uploaded-files {
+  margin-top: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.uploaded-item img {
+  cursor: pointer;
+  border-radius: 4px;
+}
+.uploaded-item a {
+  cursor: pointer;
+  color: white;
+}
+
+/* chat message content position end*/

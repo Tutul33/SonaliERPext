@@ -48,49 +48,36 @@
           <p-tabpanel [value]="$index">
             <div #chatMessagesContainer class="chat-messages" (scroll)="onScroll($event, tab)">
               @for(m of tab.messages;track $index){
-              <div class="chat-message">
-                <div class="message-content" [ngClass]="{'d-flex justify-content-start': loggedBy==m.sender, 
-                 'd-flex justify-content-end': loggedBy!=m.sender}">
-
-                  <div class="message-box p-2 rounded"
-                    [ngClass]="{'bg-light': loggedBy==m.sender, 'bg-primary text-white': loggedBy!=m.sender}">
-
+              <div class="chat-message" [ngClass]="{'me': loggedBy==m.sender, 'other': loggedBy!=m.sender}">
+                <div class="message-wrapper">
+                  <div class="message-content">
                     <div class="d-flex justify-content-between">
-                      <b>{{ loggedBy==m.sender ? 'Me' : m.sender }}:</b>
+                      <b>{{ loggedBy == m.sender?'Me': m.sender}}:</b>
                       <div>
-                        @if(loggedBy==m.sender){
-                        <span (click)="editMessage(tab,m)">
-                          <i class="bi bi-trash3-fill text-danger"></i>
-                        </span>
-                        }
-                        @if(!(m.editing) && loggedBy==m.sender){
-                        <span (click)="editMessage(tab,m)">
-                          <i class="bi bi-pencil"></i>
-                        </span>
-                        }
-                        @if(m.editing){
-                        <span (click)="saveMessage(tab,m)">
-                          <i class="bi bi-floppy-fill text-success"></i>
-                        </span>
-                        }
-                        @if(m.editing){
-                        <span (click)="cancelEdit(m)" class="ms-2">
-                          <i class="bi bi-x text-warning"></i>
-                        </span>
-                        }
+                        @if(loggedBy==m.sender){<span (click)="editMessage(tab,m)"><i
+                            class="bi bi-trash3-fill text-danger"></i></span>}
+                        @if(!(m.editing) && loggedBy==m.sender){<span (click)="editMessage(tab,m)"><i
+                            class="bi bi-pencil"></i></span>}
+                        @if(m.editing){<span (click)="saveMessage(tab,m)"><i
+                            class="bi bi-floppy-fill text-success"></i></span>}
+                        @if(m.editing){<span (click)="cancelEdit(m)" class="ms-2"><i
+                            class="bi bi-x text-warning"></i></span>}
                       </div>
                     </div>
-
                     <div>
-                      @if(!(m.editing)){ <span>{{ m.text }}</span> }
-                      @if(m.editing){ <input [(ngModel)]="m.text" /> }
+                      <div>
+                        @if(!(m.editing)){<span>{{ m.text }}</span>}
+                        @if(m.editing){<input [(ngModel)]="m.text" />}
+                      </div>
                     </div>
-
                     @if(m.files?.length){
                     <div class="uploaded-files">
-                      @for(f of m.files; track $index){
+                      @for(f of m.files;track $index){
                       <div class="uploaded-item">
-                        @if(f.fileType.startsWith('image/')){
+                        {{f.fileType}}
+                        <!-- @if(f.fileType.startsWith('image/')){ .png,.jpg,.jpeg,.doc,.docx,.pdf,.xls,.xlsx-->
+                        @if(f.fileUrl.includes('.png')|| f.fileUrl.includes('.jpg')|| f.fileUrl.includes('.jpeg')
+                        ){
                         <p-image [src]="fileUrl+f.fileUrl" alt="Image" width="40px" height="40px" [preview]="false"
                           (click)="openPreview(fileUrl+f.fileUrl)" />
                         }
@@ -98,19 +85,18 @@
                         <a href="{{fileUrl+f.fileUrl}}">{{f.fileName}}</a>
                         }
                         @if(loggedBy==m.sender){
-                        <a href="javascript:void(0)" (click)="deleteFile(tab,f,m)" class="ms-2">
-                          <i class="bi bi-trash3-fill text-danger"></i>
-                        </a>
+                        <a href="javascript:void(0)" (click)="deleteFile(tab,f,m)" class="ms-2"><i
+                            class="bi bi-trash3-fill text-danger"></i></a>
                         }
                       </div>
                       }
                     </div>
                     }
                   </div>
+                  <div class="message-date">{{ m.sentDate | date:'shortTime' }}</div>
                 </div>
-
-                <div class="message-date">{{ m.sentDate | date:'shortTime' }}</div>
               </div>
+
               }
               @if(tab.previewFiles?.length){
               <div class="uploaded-files">
