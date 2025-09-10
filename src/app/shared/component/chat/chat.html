@@ -49,46 +49,66 @@
             <div #chatMessagesContainer class="chat-messages" (scroll)="onScroll($event, tab)">
               @for(m of tab.messages;track $index){
               <div class="chat-message">
-                <div class="message-content">
-                  <div class="d-flex justify-content-between">
-                    <b>{{ loggedBy == m.sender?'Me':  m.sender}}:</b>
-                    <div>
-                      @if(loggedBy==m.sender){<span (click)="editMessage(tab,m)"><i
-                          class="bi bi-trash3-fill text-danger"></i></span>}
-                      @if(!(m.editing) && loggedBy==m.sender){<span (click)="editMessage(tab,m)"><i
-                          class="bi bi-pencil"></i></span>}
-                      @if(m.editing){<span (click)="saveMessage(tab,m)"><i
-                          class="bi bi-floppy-fill text-success"></i></span>}
-                      @if(m.editing){<span (click)="cancelEdit(m)" class="ms-2"><i
-                          class="bi bi-x text-warning"></i></span>}
+                <div class="message-content" [ngClass]="{'d-flex justify-content-start': loggedBy==m.sender, 
+                 'd-flex justify-content-end': loggedBy!=m.sender}">
+
+                  <div class="message-box p-2 rounded"
+                    [ngClass]="{'bg-light': loggedBy==m.sender, 'bg-primary text-white': loggedBy!=m.sender}">
+
+                    <div class="d-flex justify-content-between">
+                      <b>{{ loggedBy==m.sender ? 'Me' : m.sender }}:</b>
+                      <div>
+                        @if(loggedBy==m.sender){
+                        <span (click)="editMessage(tab,m)">
+                          <i class="bi bi-trash3-fill text-danger"></i>
+                        </span>
+                        }
+                        @if(!(m.editing) && loggedBy==m.sender){
+                        <span (click)="editMessage(tab,m)">
+                          <i class="bi bi-pencil"></i>
+                        </span>
+                        }
+                        @if(m.editing){
+                        <span (click)="saveMessage(tab,m)">
+                          <i class="bi bi-floppy-fill text-success"></i>
+                        </span>
+                        }
+                        @if(m.editing){
+                        <span (click)="cancelEdit(m)" class="ms-2">
+                          <i class="bi bi-x text-warning"></i>
+                        </span>
+                        }
+                      </div>
                     </div>
-                  </div>
-                  <div >
+
                     <div>
-                      @if(!(m.editing)){<span>{{ m.text }}</span>}
-                      @if(m.editing){<input [(ngModel)]="m.text" />}
-                    </div>                    
-                  </div>
-                  @if(m.files?.length){
-                  <div class="uploaded-files">
-                    @for(f of m.files;track $index){
-                    <div class="uploaded-item">
-                      @if(f.fileType.startsWith('image/')){
-                      <p-image [src]="fileUrl+f.fileUrl" alt="Image" width="40px" height="40px" [preview]="false"
-                        (click)="openPreview(fileUrl+f.fileUrl)" />
-                      }
-                      @else {
-                      <a href="{{fileUrl+f.fileUrl}}">{{f.fileName}}</a>
-                      }
-                      @if(loggedBy==m.sender){
-                      <a href="javascript:void(0)" (click)="deleteFile(tab,f,m)" class="ms-2"><i
-                          class="bi bi-trash3-fill text-danger"></i></a>
+                      @if(!(m.editing)){ <span>{{ m.text }}</span> }
+                      @if(m.editing){ <input [(ngModel)]="m.text" /> }
+                    </div>
+
+                    @if(m.files?.length){
+                    <div class="uploaded-files">
+                      @for(f of m.files; track $index){
+                      <div class="uploaded-item">
+                        @if(f.fileType.startsWith('image/')){
+                        <p-image [src]="fileUrl+f.fileUrl" alt="Image" width="40px" height="40px" [preview]="false"
+                          (click)="openPreview(fileUrl+f.fileUrl)" />
+                        }
+                        @else {
+                        <a href="{{fileUrl+f.fileUrl}}">{{f.fileName}}</a>
+                        }
+                        @if(loggedBy==m.sender){
+                        <a href="javascript:void(0)" (click)="deleteFile(tab,f,m)" class="ms-2">
+                          <i class="bi bi-trash3-fill text-danger"></i>
+                        </a>
+                        }
+                      </div>
                       }
                     </div>
                     }
                   </div>
-                  }
                 </div>
+
                 <div class="message-date">{{ m.sentDate | date:'shortTime' }}</div>
               </div>
               }
@@ -124,7 +144,8 @@
 
               <!-- Emoji Picker Popover -->
               <div #emojiPopover class="emoji-picker-popover" *ngIf="showEmojiPicker">
-                <emoji-mart (emojiSelect)="addEmoji($event, tab)" set="apple" [emojiTooltip]="true" [emojiSize]="20" [sheetSize]="32"></emoji-mart> 
+                <emoji-mart (emojiSelect)="addEmoji($event, tab)" set="apple" [emojiTooltip]="true" [emojiSize]="20"
+                  [sheetSize]="32"></emoji-mart>
               </div>
 
               <p-fileUpload name="fileUpload" auto="false" multiple="true" chooseLabel="Attchment" mode="basic"
