@@ -178,7 +178,6 @@ export class Chat implements AfterViewChecked {
 
   updateMessage(sender: string, msg: any) {
     try {
-      debugger
       let tab = this.chatTabs.find(t => t.user === sender);
       if (tab) {
         const msgObj = tab.messages.find(x => x.id == msg.id);
