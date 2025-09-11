@@ -70,7 +70,7 @@
                         @if(m.editing){<input [(ngModel)]="m.text" />}
                       </div>
                     </div>
-                    @if(m.files?.length){                      
+                    @if(m.files?.length){
                     <p-divider></p-divider>
                     <div class="uploaded-files">
                       @for(f of m.files;track $index){
@@ -81,7 +81,9 @@
                           (click)="openPreview(fileUrl+f.fileUrl)" />
                         }
                         @else {
-                        <a href="{{fileUrl+f.fileUrl}}" [ngClass]="{'text-white':loggedBy == m.sender,'text-primary':loggedBy !== m.sender}" target="_blank">{{f.fileName}}</a>
+                        <a href="{{fileUrl+f.fileUrl}}"
+                          [ngClass]="{'text-white':loggedBy == m.sender,'text-primary':loggedBy !== m.sender}"
+                          target="_blank">{{f.fileName}}</a>
                         }
                         @if(loggedBy==m.sender){
                         <a href="javascript:void(0)" (click)="deleteFile(tab,f,m)" class="ms-2"><i
@@ -97,7 +99,7 @@
               </div>
 
               }
-              @if(tab.previewFiles?.length){                
+              @if(tab.previewFiles?.length){
               <p-divider></p-divider>
               <div class="uploaded-files">
                 @for(f of tab.previewFiles;track $index){
@@ -149,9 +151,9 @@
   </div>
 </div>
 <p-dialog [(visible)]="previewVisible" [modal]="true" [closable]="true" [dismissableMask]="true"
-  [style]="{width: '60vw', height: 'auto'}" header="Image" (onHide)="onDialogClose()">
-  <div class="preview-wrapper">
-    <a href="{{previewImage}}" target="_blank">Download</a>
-    <img [src]="previewImage" alt="Preview" class="preview-large" />
-  </div>
+  [style]="{width: '60vw', height: '100%'}" header="View" (onHide)="onDialogClose()">
+  <div class="d-flex justify-content-between">
+    <a href="{{previewImage}}" class="fs-1" target="_blank"><i class="bi bi-cloud-download"></i></a>
+    <img [src]="previewImage" alt="Preview" class="ms-2" class="preview-large" />
+  </div>   
 </p-dialog>
