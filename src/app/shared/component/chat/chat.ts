@@ -14,10 +14,11 @@ import { EntityState, GlobalMethods } from '../../models/javascriptMethods';
 import { InformationService } from '../../services/information-service';
 import { DialogModule } from 'primeng/dialog';
 import { PickerModule } from '@ctrl/ngx-emoji-mart';
+import { Divider } from "primeng/divider";
 
 @Component({
   selector: 'app-chat',
-  imports: [CommonModule, FormsModule, Button, TabsModule, FileUploadModule, ImageModule, DialogModule, PickerModule],
+  imports: [CommonModule, FormsModule, Button, TabsModule, FileUploadModule, ImageModule, DialogModule, PickerModule, Divider],
   templateUrl: './chat.html',
   styleUrls: ['./chat.css'],
   providers:[]
@@ -220,6 +221,7 @@ export class Chat implements AfterViewChecked {
 
 
   send(tab: ChatTab) {
+    debugger;
     // Multiple files + message
     if (tab.newMessage?.trim() || tab.pendingFiles?.length > 0) {
       this.signalR.uploadChatFiles(this.loggedBy, tab.user, tab.pendingFiles, tab.newMessage)

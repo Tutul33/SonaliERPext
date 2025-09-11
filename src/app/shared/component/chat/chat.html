@@ -70,19 +70,18 @@
                         @if(m.editing){<input [(ngModel)]="m.text" />}
                       </div>
                     </div>
-                    @if(m.files?.length){
+                    @if(m.files?.length){                      
+                    <p-divider></p-divider>
                     <div class="uploaded-files">
                       @for(f of m.files;track $index){
                       <div class="uploaded-item">
-                        {{f.fileType}}
-                        <!-- @if(f.fileType.startsWith('image/')){ .png,.jpg,.jpeg,.doc,.docx,.pdf,.xls,.xlsx-->
                         @if(f.fileUrl.includes('.png')|| f.fileUrl.includes('.jpg')|| f.fileUrl.includes('.jpeg')
                         ){
                         <p-image [src]="fileUrl+f.fileUrl" alt="Image" width="40px" height="40px" [preview]="false"
                           (click)="openPreview(fileUrl+f.fileUrl)" />
                         }
                         @else {
-                        <a href="{{fileUrl+f.fileUrl}}">{{f.fileName}}</a>
+                        <a href="{{fileUrl+f.fileUrl}}" [ngClass]="{'text-white':loggedBy == m.sender,'text-primary':loggedBy !== m.sender}" target="_blank">{{f.fileName}}</a>
                         }
                         @if(loggedBy==m.sender){
                         <a href="javascript:void(0)" (click)="deleteFile(tab,f,m)" class="ms-2"><i
@@ -98,7 +97,8 @@
               </div>
 
               }
-              @if(tab.previewFiles?.length){
+              @if(tab.previewFiles?.length){                
+              <p-divider></p-divider>
               <div class="uploaded-files">
                 @for(f of tab.previewFiles;track $index){
                 <div class="uploaded-item">
