@@ -1,8 +1,16 @@
-import { AfterViewChecked, Component, ElementRef, HostListener, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import {
+  AfterViewChecked,
+  Component,
+  ElementRef,
+  HostListener,
+  QueryList,
+  ViewChild,
+  ViewChildren,
+} from '@angular/core';
 import { SignalRService } from '../../services/signalr-service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Button } from "primeng/button";
+import { Button } from 'primeng/button';
 import { TabsModule } from 'primeng/tabs';
 import { FileUpload, FileUploadModule } from 'primeng/fileupload';
 import { ImageModule } from 'primeng/image';
@@ -14,14 +22,24 @@ import { EntityState, GlobalMethods } from '../../models/javascriptMethods';
 import { InformationService } from '../../services/information-service';
 import { DialogModule } from 'primeng/dialog';
 import { PickerModule } from '@ctrl/ngx-emoji-mart';
-import { Divider } from "primeng/divider";
+import { Divider } from 'primeng/divider';
 
 @Component({
   selector: 'app-chat',
-  imports: [CommonModule, FormsModule, Button, TabsModule, FileUploadModule, ImageModule, DialogModule, PickerModule, Divider],
+  imports: [
+    CommonModule,
+    FormsModule,
+    Button,
+    TabsModule,
+    FileUploadModule,
+    ImageModule,
+    DialogModule,
+    PickerModule,
+    Divider,
+  ],
   templateUrl: './chat.html',
   styleUrls: ['./chat.css'],
-  providers:[]
+  providers: [],
 })
 export class Chat implements AfterViewChecked {
   showEmojiPicker = false;
@@ -41,7 +59,11 @@ export class Chat implements AfterViewChecked {
   @ViewChild('emojiButton') emojiButton!: ElementRef;
   @ViewChild('emojiPopover') emojiPopover!: ElementRef;
 
-  constructor(private store: Store, private signalR: SignalRService, private infoSvc: InformationService) {
+  constructor(
+    private store: Store,
+    private signalR: SignalRService,
+    private infoSvc: InformationService
+  ) {
     this.loggedUser$ = this.store.select(selectCurrentUser);
   }
 
@@ -63,8 +85,10 @@ export class Chat implements AfterViewChecked {
   public onClick(targetElement: any) {
     if (!this.showEmojiPicker) return;
 
-    const clickedInsideButton = this.emojiButton?.nativeElement.contains(targetElement);
-    const clickedInsidePopover = this.emojiPopover?.nativeElement.contains(targetElement);
+    const clickedInsideButton =
+      this.emojiButton?.nativeElement.contains(targetElement);
+    const clickedInsidePopover =
+      this.emojiPopover?.nativeElement.contains(targetElement);
 
     if (!clickedInsideButton && !clickedInsidePopover) {
       this.showEmojiPicker = false;
@@ -72,8 +96,9 @@ export class Chat implements AfterViewChecked {
   }
 
   loadMessages(tab: ChatTab, page: number) {
-    this.signalR.getMessages(this.loggedBy, tab.user, page, 20)
-      .subscribe((msgs:any) => {
+    this.signalR
+      .getMessages(this.loggedBy, tab.user, page, 20)
+      .subscribe((msgs: any) => {
         tab.messages = [...msgs.list, ...tab.messages]; // prepend older messages
       });
   }
@@ -96,7 +121,8 @@ export class Chat implements AfterViewChecked {
 
   scrollToBottom() {
     try {
-      const el = this.chatContainers.toArray()[this.activeTabIndex]?.nativeElement;
+      const el =
+        this.chatContainers.toArray()[this.activeTabIndex]?.nativeElement;
       if (el) el.scrollTop = el.scrollHeight;
     } catch (error) {
       this.infoSvc.showErrorMsg(error);
@@ -104,15 +130,21 @@ export class Chat implements AfterViewChecked {
   }
 
   toggleChat() {
-    this.chatVisible = !this.chatVisible;
+    try {
+      this.chatVisible = !this.chatVisible;
+      if (this.chatVisible) {
+
+      }
+    } catch (error) {}
   }
 
   getFinanceAndAccountUsers() {
     try {
-      this.signalR.GetFinanceAndAccountUsers().subscribe(res => {
+      this.signalR.GetFinanceAndAccountUsers().subscribe((res) => {
         const list = res?.data?.list ?? [];
-        this.activeUsers = list.filter(x => x.userName !== this.loggedBy)
-          .map(u => ({ userName: u.userName, isOnline: false }));
+        this.activeUsers = list
+          .filter((x) => x.userName !== this.loggedBy)
+          .map((u) => ({ userName: u.userName, isOnline: false }));
         this.tempUserList = [...this.activeUsers];
       });
     } catch (error) {
@@ -122,77 +154,74 @@ export class Chat implements AfterViewChecked {
 
   searchUser() {
     this.activeUsers = this.searchUserObj
-      ? this.tempUserList.filter(x => x.userName.includes(this.searchUserObj))
+      ? this.tempUserList.filter((x) => x.userName.includes(this.searchUserObj))
       : [...this.tempUserList];
   }
 
   setLoggedUserInfo() {
-    this.loggedUser$.subscribe(user => {
+    this.loggedUser$.subscribe((user) => {
       if (!user) return;
       this.loggedBy = user.userName;
       this.signalR.startConnection(this.loggedBy);
 
       this.signalR.onUpdateMessage((sender, msg) => {
-        debugger
-        this.updateMessage(sender, msg)
+        this.updateMessage(sender, msg);
       });
       this.signalR.onDeleteMessage((sender, msg) => {
-        debugger
-        this.handleMessageDelete(sender, msg)
+        this.handleMessageDelete(sender, msg);
       });
       this.signalR.onFile((sender, msg: any) => {
-        debugger
-        this.handleFile(sender, msg)
+        this.handleFile(sender, msg);
       });
       this.signalR.onDeleteFile((sender, msg: any) => {
-        debugger
-        this.handleFileDelete(sender, msg)
+        this.handleFileDelete(sender, msg);
       });
-      this.signalR.onActiveUsers(users => {
-        const activeUserNames = users.filter(u => u !== this.loggedBy);
-        this.activeUsers.forEach(u => u.isOnline = activeUserNames.includes(u.userName));
+      this.signalR.onActiveUsers((users) => {
+        setTimeout(()=>{
+          const activeUserNames = users.filter((u) => u !== this.loggedBy);
+          this.activeUsers.forEach(
+            (u) => (u.isOnline = activeUserNames.includes(u.userName))
+          );
+          },50)
       });
     });
   }
 
   openChat(user: string) {
-    let tab = this.chatTabs.find(t => t.user === user);
+    let tab = this.chatTabs.find((t) => t.user === user);
     if (!tab) {
       tab = { user, messages: [], newMessage: '', totalUnread: 0 };
       this.chatTabs.push(tab);
-      setTimeout(() => this.activeTabIndex = this.chatTabs.length - 1);
+      setTimeout(() => (this.activeTabIndex = this.chatTabs.length - 1));
       this.loadMessages(tab, 1);
     } else {
       this.activeTabIndex = this.chatTabs.indexOf(tab);
     }
     tab.totalUnread = 0;
-    tab.messages.forEach(m => m.isRead = true);
+    tab.messages.forEach((m) => (m.isRead = true));
   }
 
   handleMessageDelete(sender: string, id: any) {
-    debugger
-    let tab = this.chatTabs.find(t => t.user === sender);
+    let tab = this.chatTabs.find((t) => t.user === sender);
     if (tab) {
-      tab.messages = tab.messages.filter(x => x.id != id);
+      tab.messages = tab.messages.filter((x) => x.id != id);
     }
   }
 
   updateMessage(sender: string, msg: any) {
     try {
-      let tab = this.chatTabs.find(t => t.user === sender);
+      let tab = this.chatTabs.find((t) => t.user === sender);
       if (tab) {
-        const msgObj = tab.messages.find(x => x.id == msg.id);
+        const msgObj = tab.messages.find((x) => x.id == msg.id);
         if (msgObj) {
           msgObj.text = msg.text;
         }
       }
-    } catch (error) {
-
-    }
+    } catch (error) {}
   }
 
   handleFile(sender: string, msg: any) {
-    let tab = this.chatTabs.find(t => t.user === sender);
+    let tab = this.chatTabs.find((t) => t.user === sender);
     if (!tab) {
       tab = { user: sender, messages: [], newMessage: '', totalUnread: 0 };
       this.chatTabs.push(tab);
@@ -206,25 +235,31 @@ export class Chat implements AfterViewChecked {
       isRead: false,
       files: msg.files,
       sentDate: new Date(),
-      tag: EntityState.Added
+      tag: EntityState.Added,
     });
     if (this.chatTabs.indexOf(tab) !== this.activeTabIndex) tab.totalUnread++;
     setTimeout(() => this.scrollToBottom(), 50);
   }
 
   handleFileDelete(sender: string, id: any) {
-    let tab = this.chatTabs.find(t => t.user === sender);
+    let tab = this.chatTabs.find((t) => t.user === sender);
     if (tab) {
-      tab.messages.forEach(m => m.files = m.files?.filter(f => f.id !== id));
+      tab.messages.forEach(
+        (m) => (m.files = m.files?.filter((f) => f.id !== id))
+      );
     }
   }
 
-
   send(tab: ChatTab) {
-    debugger;
     // Multiple files + message
     if (tab.newMessage?.trim() || tab.pendingFiles?.length > 0) {
-      this.signalR.uploadChatFiles(this.loggedBy, tab.user, tab.pendingFiles, tab.newMessage)
+      this.signalR
+        .uploadChatFiles(
+          this.loggedBy,
+          tab.user,
+          tab.pendingFiles,
+          tab.newMessage
+        )
         .subscribe({
           next: (res: any) => {
             const fileMessages = res?.data || res;
@@ -236,7 +271,7 @@ export class Chat implements AfterViewChecked {
               files: fileMessages?.files,
               isRead: true,
               sentDate: new Date(),
-              tag: EntityState.Added
+              tag: EntityState.Added,
             };
             tab.messages.push(msg);
             tab.pendingFiles = undefined;
@@ -244,14 +279,13 @@ export class Chat implements AfterViewChecked {
             tab.newMessage = '';
             setTimeout(() => this.scrollToBottom(), 50);
           },
-          error: err => console.error(err)
+          error: (err) => console.error(err),
         });
     }
-
   }
 
   closeTab(tab: ChatTab) {
-    this.chatTabs = this.chatTabs.filter(x => x.user != tab.user);
+    this.chatTabs = this.chatTabs.filter((x) => x.user != tab.user);
   }
 
   onTabChange(index: any) {
@@ -259,15 +293,15 @@ export class Chat implements AfterViewChecked {
     const tab = this.chatTabs[index];
     if (tab) {
       tab.totalUnread = 0;
-      tab.messages.forEach(m => m.isRead = true);
+      tab.messages.forEach((m) => (m.isRead = true));
     }
   }
 
   onFilesSelected(event: any, tab: ChatTab) {
     if (!event || !event.files?.length) return;
 
-    tab.pendingFiles = [...tab?.pendingFiles || []];
-    tab.previewFiles = [...tab?.previewFiles || []];
+    tab.pendingFiles = [...(tab?.pendingFiles || [])];
+    tab.previewFiles = [...(tab?.previewFiles || [])];
     Array.from(event.files).forEach((file: any) => {
       const reader = new FileReader();
       reader.onload = () => {
@@ -277,7 +311,7 @@ export class Chat implements AfterViewChecked {
           fileType: file.type,
           fileData: reader.result as string,
           sentDate: new Date(),
-          tag: EntityState.Added
+          tag: EntityState.Added,
         });
       };
       reader.readAsDataURL(file);
@@ -287,12 +321,18 @@ export class Chat implements AfterViewChecked {
 
   deleteFile(tab: ChatTab, file: FileMessage, m?: any) {
     if (file.id) {
-      this.signalR.deleteFile(this.loggedBy, m.receiver, file.id).subscribe(() => {
-        tab.messages.forEach(m => m.files = m.files?.filter(f => f.id !== file.id));
-      });
+      this.signalR
+        .deleteFile(this.loggedBy, m.receiver, file.id)
+        .subscribe(() => {
+          tab.messages.forEach(
+            (m) => (m.files = m.files?.filter((f) => f.id !== file.id))
+          );
+        });
     } else {
-      tab.previewFiles = tab.previewFiles?.filter(f => f !== file);
-      tab.pendingFiles = tab.pendingFiles?.filter(f => f.name !== file.fileName);
+      tab.previewFiles = tab.previewFiles?.filter((f) => f !== file);
+      tab.pendingFiles = tab.pendingFiles?.filter(
+        (f) => f.name !== file.fileName
+      );
     }
   }
 
@@ -303,8 +343,8 @@ export class Chat implements AfterViewChecked {
 
   saveMessage(tab: ChatTab, msg: ChatMessage) {
     this.signalR.updateMessage(msg).subscribe({
-      next: updated => Object.assign(msg, updated),
-      error: err => console.error(err)
+      next: (updated) => Object.assign(msg, updated),
+      error: (err) => console.error(err),
     });
     msg.editing = false;
   }
@@ -317,7 +357,7 @@ export class Chat implements AfterViewChecked {
     try {
       const fileType = file.fileName.split('.').pop() || '';
       this.signalR.download(fileType, file.fileUrl || file.fileName);
-    } catch { }
+    } catch {}
   }
 
   openPreview(src: string) {

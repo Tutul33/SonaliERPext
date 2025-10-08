@@ -27,8 +27,8 @@
 
 .chat-panel {
   position: fixed;
-  left: 10px;
-  bottom: 10px;
+  left: 15px;
+  bottom: 75px;
   width: 1000px;
   max-height: 500px;
   background: #fff;
@@ -46,6 +46,19 @@
   /* Transition for smooth animation */
   transition: all 0.3s ease-in-out;
   border-radius: 10px;
+}
+
+.chat-panel::after {
+  content: "";
+  position: absolute;
+  bottom: -10px; /* positioned below the panel */
+  left: 15px; /* distance from left edge */
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #fff; /* matches panel background */
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15)); /* subtle shadow */
 }
 
 .chat-panel.show {
