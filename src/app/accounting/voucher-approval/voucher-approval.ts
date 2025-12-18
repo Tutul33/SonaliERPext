@@ -105,7 +105,7 @@ export class VoucherApproval {
     this.searchDebounce$.pipe(
       debounceTime(500)
     ).subscribe(() => {
-      this.pageNumber=0;
+      this.pageNumber=1;
       this.loadVoucherApprovalList();
     });
 
