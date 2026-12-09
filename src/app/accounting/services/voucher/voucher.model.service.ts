@@ -76,7 +76,6 @@ export class VoucherModelService {
         voucherItem.setModifyTag();
         this.voucherModel.voucherItems.push(voucherItem);
       });
-      debugger;
       const sqlDate = data[0].entryDate;
       const parts = sqlDate.split('T')[0].split('-'); // ["2026", "01", "04"]
       this.voucherModel.entryDate = new Date(
@@ -302,7 +301,7 @@ export class VoucherModelService {
   }
 
   setVoucherDataOnSubLedgerChange(voucherItem) {
-    try {debugger
+    try {
       const filterData=this.subLedgerList.find(x=>x.key==voucherItem.subLedgerNode);
       if(filterData){
       voucherItem.codeAndName = filterData.label + '-' + filterData.key;

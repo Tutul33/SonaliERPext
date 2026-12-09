@@ -58,8 +58,7 @@ export class SignalRService {
   }
 
    GetFinanceAndAccountUsers(): Observable<any> {   
-    const url=this.url+`api/voucher/GetFinanceAndAccountUsers`;
-    debugger;
+    const url=this.url+`api/voucher/GetFinanceAndAccountUsers`;    
         return this.http.get<any>(
            url
         );

@@ -3,7 +3,7 @@ import { Router } from "@angular/router";
 import { Store } from "@ngrx/store";
 import { loginSuccess, logout } from "../store/auth.actions";
 import { SignalRService } from "./signalr-service";
-
+import * as CryptoJS from 'crypto-js';
 @Injectable({
   providedIn: 'root'
 })
@@ -78,4 +78,20 @@ export class Authsvc {
 
     return new Date() > expiry;
   }
+
+  decryptCredential(cipherText: string): any {
+    
+  const key = CryptoJS.enc.Utf8.parse('1234567890123456');
+  const iv  = CryptoJS.enc.Utf8.parse('6543210987654321');
+
+  const decrypted = CryptoJS.AES.decrypt(cipherText, key, {
+    iv: iv,
+    mode: CryptoJS.mode.CBC,
+    padding: CryptoJS.pad.Pkcs7
+  });
+
+  const json = decrypted.toString(CryptoJS.enc.Utf8);
+  return JSON.parse(json);
+}
+ 
 }

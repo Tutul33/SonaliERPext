@@ -1,6 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { DividerModule } from 'primeng/divider';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -19,14 +24,15 @@ import { LoadingService } from '../shared/services/loading-service';
     ReactiveFormsModule,
     ButtonModule,
     DividerModule,
-    InputTextModule
+    InputTextModule,
   ],
   templateUrl: './login.html',
-  styleUrl: './login.css'
+  styleUrl: './login.css',
 })
 export class Login implements OnInit {
   loginForm!: FormGroup;
-  status:string='';
+  status: string = '';
+  referrer: string = '';
   constructor(
     private fb: FormBuilder,
     private router: Router,
@@ -36,30 +42,45 @@ export class Login implements OnInit {
     private msgSvc: InformationService,
     private loadingService: LoadingService,
     private route: ActivatedRoute
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
       userName: ['', Validators.required],
-      password: ['', Validators.required]
+      password: ['', Validators.required],
     });
+    debugger;
 
-    this.route.queryParams.subscribe(params => {
-    const userName = params['userName'];
-    const password = params['password'];
-    const status = params['status'];
+    this.route.queryParams.subscribe((params) => {
+      const encryptedCredential = params['credential'];
+      const status = params['status'];
+      const returnUrl = params['returnUrl'];
+      if (returnUrl) {
+        localStorage.setItem('returnUrl', returnUrl);
+      }
+      if (encryptedCredential) {
+        const encryptedCredentialDecoded = encryptedCredential.replace(
+          / /g,
+          '+'
+        );
 
-    if (userName) {
-      this.loginForm.patchValue({ userName });
-    }
-    if (password) {
-      this.loginForm.patchValue({ password });
-    }
+        const credential = this.authService.decryptCredential(
+          encryptedCredentialDecoded
+        );
 
-    this.status=status;
-    if(userName && password)
-       this.login();
-  });
+        const userName = credential.username;
+        const password = credential.password;
+
+        this.loginForm.patchValue({
+          userName,
+          password,
+        });
+
+        this.login(); // auto-login
+      }
+
+      this.status = status;
+    });
   }
 
   login(): void {
@@ -70,40 +91,48 @@ export class Login implements OnInit {
 
       this.dataSvc.login(userName, password).subscribe({
         next: (response: any) => {
-          const res=response.data;
-          if (res) {            
+          const res = response.data;
+          if (res) {
             this.authService.login(res.userInfo, res.token);
             localStorage.setItem('userInfo', JSON.stringify(res.userInfo));
             localStorage.setItem('isCollapsed', 'true');
             localStorage.setItem('access_token', res.token);
-            this.sidebar.toggleCollapsed();            
-            //this.sidebar.updateMenuItems(res.userInfo);
+            this.sidebar.toggleCollapsed();
             this.authService.startAutoLogoutWatcher();
             this.loadingService.hide();
-       
-              switch(this.status){
-                case 'CheckPending':
-                  this.router.navigate(['/accounting/voucher-approval'], { queryParams: { status: 'CheckPending' } });
-                  break;
-                case 'ReferralPending':
-                  this.router.navigate(['/accounting/voucher-approval'], { queryParams: { status: 'ReferralPending' } });
-                  break;
-                case 'ApprovalPending':
-                  this.router.navigate(['/accounting/voucher-approval'], { queryParams: { status: 'ApprovalPending' } });
-                  break; 
-                default:
-                  this.router.navigate(['/dashboard']);
-                  break; 
-              }
-              
-            this.msgSvc.showSuccessMsg('Loggedin Successfully.');
+
+            switch (this.status) {
+              case 'CheckPending':
+                this.router.navigate(['/accounting/voucher-approval'], {
+                  queryParams: { status: 'CheckPending' },
+                });
+                break;
+              case 'ReferralPending':
+                this.router.navigate(['/accounting/voucher-approval'], {
+                  queryParams: { status: 'ReferralPending' },
+                });
+                break;
+              case 'ApprovalPending':
+                this.router.navigate(['/accounting/voucher-approval'], {
+                  queryParams: { status: 'ApprovalPending' },
+                });
+                break;
+              default:
+                this.router.navigate(['/dashboard']);
+                break;
+            }
+
+            //this.msgSvc.showSuccessMsg('Loggedin Successfully.');
+          } else {
+            if (this.referrer) window.location.href = this.referrer;
           }
         },
         error: (err) => {
+          if (this.referrer) window.location.href = this.referrer;
           this.loadingService.hide();
-          this.msgSvc.showWarningMsg('Loggedin failed.Please provide vaild username and password.');
+          this.msgSvc.showWarningMsg('Authentication failed.');
           console.error('Login failed', err);
-        }
+        },
       });
     }, 0);
   }

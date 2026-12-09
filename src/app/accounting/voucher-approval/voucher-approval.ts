@@ -501,8 +501,7 @@ export class VoucherApproval {
   }
 
   getVoucherDetails(voucher) {
-    try {
-      debugger
+    try {      
       this.dataSvc.getVoucherDetailByVoucherNo(voucher.voucherNo,voucher.entryDate).subscribe({
         next: (response: any) => {
           const res=response.data;

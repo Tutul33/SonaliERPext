@@ -1,7 +1,9 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
   <div class="container-fluid">
-    <button class="btn btn-outline-light me-2" (click)="toggleSidebar()"><i class="bi bi-list"></i></button>
+    <button class="btn btn-outline-light me-2" (click)="toggleSidebar()"><i class="bi bi-list"></i></button>   
+     
     <div class="d-flex align-items-center navbar-brand">
+      <a class="btn btn-info me-3" href="javascript:void(0)" (click)="goBack()">Go Back</a>
       <form class="w-100 me-3">
         <input type="search" class="form-control" placeholder="Search..." aria-label="Search">
       </form>
@@ -18,7 +20,7 @@
           <li>
             <hr class="dropdown-divider">
           </li>
-          <li><a class="dropdown-item" href="javascript:void(0)" (click)="logout()">Sign out</a></li>
+          <!-- <li><a class="dropdown-item" href="javascript:void(0)" (click)="logout()">Sign out</a></li> -->
         </ul>
       </div>
     </div>
