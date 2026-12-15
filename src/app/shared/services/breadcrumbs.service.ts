@@ -17,21 +17,18 @@ export class BreadcrumbService {
     // Place the subscriptions here
     this.sidebarService.menuItemsSubject.subscribe(menu => {
       const currentUrl = this.router.url;
-      debugger;
       this.breadcrumbs = this.buildBreadcrumbs(currentUrl);
     });
 
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe(() => {
-      debugger;
       this.breadcrumbs = this.buildBreadcrumbs(this.router.url);
     });
   }
 
   private buildBreadcrumbs(currentUrl: string): Breadcrumb[] {
     const menu = this.sidebarService.menuItemsSubject.value;
-    debugger;
     
     const [path, queryString] = currentUrl.split("?");
     const params = new URLSearchParams(queryString);
