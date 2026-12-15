@@ -10,31 +10,50 @@ import { Observable } from 'rxjs';
   selector: 'app-header',
   imports: [],
   templateUrl: './header.html',
-  styleUrl: './header.css'
+  styleUrl: './header.css',
 })
 export class Header {
   loggedUser$: Observable<any | null>;
-  loggedBy:string='';
-  constructor(private authService:Authsvc,private router:Router,public sidebar:SidebartoggleDataService,private store: Store){
+  loggedBy: string = '';
+  constructor(
+    private authService: Authsvc,
+    private router: Router,
+    public sidebar: SidebartoggleDataService,
+    private store: Store
+  ) {
     this.loggedUser$ = this.store.select(selectCurrentUser);
   }
-  
-  ngOnInit(){
-     this.loggedUser$.subscribe(user => {
+
+  ngOnInit() {
+    this.loggedUser$.subscribe((user) => {
       if (user) {
         this.loggedBy = user.userName;
-        
       }
     });
   }
 
   logout() {
-  this.authService.logout();
-  this.router.navigate(['/login']);
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 
   toggleSidebar() {
     this.sidebar.toggleCollapsed();
   }
-  
+
+  goBack() {
+    
+    localStorage.setItem('userInfo', '');
+    localStorage.setItem('isCollapsed', '');
+    localStorage.setItem('access_token', '');
+
+    var referrer = localStorage.getItem('returnUrl');
+    if (referrer) {
+      localStorage.removeItem('returnUrl');
+      window.location.href = referrer;
+    } else {
+      window.location.href =
+        'http://localhost:5430/AccSiteMasterEntryPage.aspx';
+    }
+  }
 }
