@@ -44,45 +44,68 @@ export class Login implements OnInit {
     private route: ActivatedRoute
   ) {}
 
+  //ngOnInit(): void {
+    // this.loginForm = this.fb.group({
+    //   userName: ['', Validators.required],
+    //   password: ['', Validators.required],
+    // });
+    // debugger;
+
+    // this.route.queryParams.subscribe((params) => {
+    //   const encryptedCredential = params['credential'];
+    //   const status = params['status'];
+    //   const returnUrl = params['returnUrl'];
+    //   if (returnUrl) {
+    //     localStorage.setItem('returnUrl', returnUrl);
+    //   }
+    //   if (encryptedCredential) {
+    //     const encryptedCredentialDecoded = encryptedCredential.replace(
+    //       / /g,
+    //       '+'
+    //     );
+
+    //     const credential = this.authService.decryptCredential(
+    //       encryptedCredentialDecoded
+    //     );
+
+    //     const userName = credential.username;
+    //     const password = credential.password;
+
+    //     this.loginForm.patchValue({
+    //       userName,
+    //       password,
+    //     });
+
+    //     this.login(); // auto-login
+    //   }
+
+    //   this.status = status;
+    // });
+  //}
   ngOnInit(): void {
     this.loginForm = this.fb.group({
       userName: ['', Validators.required],
-      password: ['', Validators.required],
+      password: ['', Validators.required]
     });
-    debugger;
 
-    this.route.queryParams.subscribe((params) => {
-      const encryptedCredential = params['credential'];
-      const status = params['status'];
-      const returnUrl = params['returnUrl'];
-      if (returnUrl) {
-        localStorage.setItem('returnUrl', returnUrl);
-      }
-      if (encryptedCredential) {
-        const encryptedCredentialDecoded = encryptedCredential.replace(
-          / /g,
-          '+'
-        );
+    this.route.queryParams.subscribe(params => {
+    const userName = params['userName'];
+    const password = params['password'];
+    const status = params['status'];
 
-        const credential = this.authService.decryptCredential(
-          encryptedCredentialDecoded
-        );
+    if (userName) {
+      this.loginForm.patchValue({ userName });
+    }
+    if (password) {
+      this.loginForm.patchValue({ password });
+    }
 
-        const userName = credential.username;
-        const password = credential.password;
-
-        this.loginForm.patchValue({
-          userName,
-          password,
-        });
-
-        this.login(); // auto-login
-      }
-
-      this.status = status;
-    });
+    this.status=status;
+    if(userName && password)
+       this.login();
+  });
   }
-
+  
   login(): void {
     if (this.loginForm.invalid) return;
     this.loadingService.show();
