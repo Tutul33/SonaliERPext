@@ -1,0 +1,5 @@
+{
+  "ApiUrl": "http://localhost:9090/api/",
+  "FileUrl": "http://localhost:9090/uploads/",
+  "ApiHost": "http://localhost:9090/"
+}

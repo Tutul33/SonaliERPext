@@ -6,7 +6,10 @@ import { GlobalMethods } from '../../../shared/models/javascriptMethods';
 
 @Injectable()
 export class VoucherDataService {
-   url: string = GlobalMethods.ApiUrl()+'voucher/';
+   // url: string = GlobalMethods.ApiUrl()+'voucher/';
+   get url(): string {
+   return GlobalMethods.ApiUrl() + 'voucher/';
+}
    constructor(private http: HttpClient) {
 
    }
@@ -38,9 +41,9 @@ export class VoucherDataService {
       );
    }
 
-   getVoucherDetailByVoucherNo(voucherNo: string): Observable<any> {   
+   getVoucherDetailByVoucherNo(voucherNo: string,entryDate: Date): Observable<any> {   
       return this.http.get<any>(
-         this.url + `GetVoucherDetailsByVoucherNo?voucherNo=` + voucherNo
+         this.url + `GetVoucherDetailsByVoucherNo?voucherNo=` + voucherNo + '&entryDate=' + entryDate
       );
    }
 

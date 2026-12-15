@@ -9,11 +9,13 @@ import { ChatMessage, FileMessage } from '../models/FIleMessage';
 export class SignalRService {
   private hubConnection!: signalR.HubConnection;
   private isConnected = false;
-  private url: any = GlobalMethods.ApiHost();
-  constructor(private http: HttpClient) {
+  //private url:any=GlobalMethods.ApiHost();
+  constructor(private http:HttpClient){
 
   }
-
+  private get url(): string {
+    return GlobalMethods.ApiHost();
+  }
   startConnection(username: string): void {
     this.hubConnection = new signalR.HubConnectionBuilder()
       .withUrl(this.url + `chathub?username=${username}`)
@@ -59,6 +61,7 @@ export class SignalRService {
     this.hubConnection.on('ActiveUsers', callback);
   }
 
+<<<<<<< HEAD
   GetFinanceAndAccountUsers(): Observable<any> {
     const url = this.url + `api/voucher/GetFinanceAndAccountUsers`;
     return this.http.get<any>(
@@ -112,4 +115,12 @@ export class SignalRService {
   getMessages(user1: string, user2: string, page: number, pageSize: number): Observable<ChatMessage[]> {
     return this.http.get<ChatMessage[]>(`${this.url}api/chat/messages/${user1}/${user2}?page=${page}&pageSize=${pageSize}`);
   }
+=======
+   GetFinanceAndAccountUsers(): Observable<any> {   
+    const url=this.url+`api/voucher/GetFinanceAndAccountUsers`;
+        return this.http.get<any>(
+           url
+        );
+     }
+>>>>>>> DirectLoginBranch
 }
